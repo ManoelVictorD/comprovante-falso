@@ -1,0 +1,14 @@
+{
+  "itens": [
+    {
+      "nome": "levantamento de golpes de fim de ano: comprovante Pix falsificado (dezembro de 2026)",
+      "atualizado_em": "2026-12-20",
+      "validadeDias": 180,
+      "fonte": "levantamento de golpes de fim de ano contra empresas, dezembro de 2026",
+      "contemEm": {
+        "arquivo": "src/lib/engine.ts",
+        "trecho": "dezembro de 2026"
+      }
+    }
+  ]
+}

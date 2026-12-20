@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR" lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Comprovante Falso: jogo de caixa em pt-BR que treina conferir o extrato, e não a imagem do comprovante Pix falsificado (golpes de fim de ano, dezembro de 2026). Conversas simuladas, liberar ou segurar a entrega, ritual do caixa, placar, níveis e treino para a equipe. Simulação declarada, 100% local."
+    />
+    <meta name="theme-color" content="#14532d" />
+    <!--
+      CSP via <meta>: o GitHub Pages não permite cabeçalhos customizados.
+      O jogo é 100% local: não carrega script, fonte ou imagem de terceiros.
+      NUNCA colocar a diretiva de framing aqui (baseline A39): ela só vale
+      por header HTTP e o navegador emite uma mensagem no console quando
+      vem por <meta>: o console tem que ficar totalmente silencioso. A
+      proteção contra framing é o script clássico /frame-buster.js no <head> (antes do módulo).
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <script src="/frame-buster.js"></script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Comprovante Falso: confira o extrato, não a imagem do Pix</title>
+  <link rel="stylesheet" href="elevacao-a11y.css">
+<meta property="og:title" content="Comprovante Falso: confira o extrato, não a imagem do Pix">
+<meta property="og:description" content="Jogo de caixa que treina conferir o extrato, e não a imagem do comprovante Pix falsificado. Só libera a entrega com o valor no extrato.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="manifest" href="%BASE_URL%manifest.webmanifest">
+</head>
+  <body>
+<a class="skip-link" href="#root">Pular para o conteúdo</a>
+    <div id="root"></div>
+    <noscript>
+      <p style="font-family: sans-serif; padding: 2rem; text-align: center">
+        O Comprovante Falso precisa de JavaScript para funcionar. Todos os seus dados ficam no seu aparelho.
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
