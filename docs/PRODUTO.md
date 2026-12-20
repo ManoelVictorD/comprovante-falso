@@ -20,3 +20,13 @@ Diferencial: treina a decisão dentro da conversa, com comprovante e
 extrato comparáveis na mesma tela, incluindo pagamentos verdadeiros
 para não ensinar bloqueio indiscriminado, e termina com o ritual que
 resolve o golpe: só libera a entrega com o valor no extrato.
+
+## Produto, persona e métricas (ESP-01)
+
+Jobs-to-be-done (JTBD): Quando chega a imagem de um comprovante Pix, quero treinar a conferência contra o extrato dentro da conversa simulada, para só liberar com o valor no extrato.
+
+Métrica North Star: Rodadas de treino concluídas com a decisão certa e o sinal explicado.
+
+Métrica de guarda: Pagamento verdadeiro não é bloqueado por treino: o ritual confere o extrato, não a imagem.
+
+Critério de aceite: fluxo principal funciona como documentado, com estados de erro claros, acessível por teclado com foco visível e movimento reduzido, e regressão coberta por teste automatizado no CI.
