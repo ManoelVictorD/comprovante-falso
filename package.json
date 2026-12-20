@@ -23,7 +23,9 @@
     "visual-check": "node scripts/visual-check.mjs",
     "axe-check": "node scripts/visual-check.mjs --so-axe",
     "teclado-check": "node scripts/teclado-check.mjs",
-    "format-check": "node scripts/format-check.mjs"
+    "format-check": "node scripts/format-check.mjs",
+    "knip": "knip",
+    "links": "node scripts/verificar-links.mjs"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.1",
@@ -46,6 +48,7 @@
     "eslint-plugin-react-hooks": "7.0.1",
     "globals": "16.5.0",
     "jsdom": "27.4.0",
+    "knip": "6.57.0",
     "pixelmatch": "^8.0.0",
     "playwright-core": "^1.65.2",
     "pngjs": "^7.0.0",

@@ -1,8 +1,8 @@
 // Service worker versionado (ESP-07): cache-first so do proprio
 // dominio, nunca API/nao-GET/cross-origin. Atualizacao: bump da versao.
-const CACHE = 'comprovante-falso-v1';
+const CACHE = 'comprovante-falso-v2';
 const PRECACHE = ['./', './index.html', './manifest.webmanifest',
-  './icons/icon-192.png', './icons/icon-512.png'];
+  './icons/icon-192.png', './icons/icon-512.png', './observabilidade-ui.js'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
 });

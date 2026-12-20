@@ -14,7 +14,7 @@
  * no aparelho, sem coletar dado.
  */
 
-export type SinalId =
+type SinalId =
   | 'horario-nao-bate'
   | 'recebedor-trocado'
   | 'fonte-diferente'
@@ -82,7 +82,7 @@ export const SINAIS: Sinal[] = [
   },
 ];
 
-export interface Comprovante {
+interface Comprovante {
   valor: string;
   recebedor: string;
   horario: string;

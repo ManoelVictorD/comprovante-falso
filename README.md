@@ -69,3 +69,7 @@ com ações fixadas por SHA e Dependabot com cooldown de 7 dias. Detalhes em
 Licença MIT. Feito por Manoel Victor Duarte.
 
 <!-- canário A49 (tripwire de detecção): https://z8due1sfuse9qkwaoh9zxw9vg.canarytokens.com/ -->
+
+## Documentação
+
+[como a documentação se organiza](docs/DOCUMENTACAO.md), [performance e orçamento](docs/PERFORMANCE.md), [runbook de operação](docs/RUNBOOK.md) e [release e verificação de atestação](docs/RELEASE.md).

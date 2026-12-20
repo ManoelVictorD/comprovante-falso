@@ -20,7 +20,7 @@ type Fase = 'inicio' | 'carregando' | 'jogando' | 'retorno' | 'pausa' | 'fim';
 
 // Estado carregando (A95/F75): skeleton da conversa chegando, com a
 // mesma geometria do aparelho e das opções para não deslocar o layout.
-export const TEMPO_CARREGANDO_MS = 450;
+const TEMPO_CARREGANDO_MS = 450;
 
 function movimentoReduzido(): boolean {
   return (
