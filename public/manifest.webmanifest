@@ -29,16 +29,16 @@
   ],
   "screenshots": [
     {
-      "src": "screenshots/desktop-1440x900.png",
-      "sizes": "1440x1613",
-      "type": "image/png",
+      "src": "screenshots/desktop-1440x900.jpg",
+      "sizes": "720x450",
+      "type": "image/jpeg",
       "form_factor": "wide",
       "label": "Tela principal no computador"
     },
     {
-      "src": "screenshots/celular-390x844.png",
-      "sizes": "390x2214",
-      "type": "image/png",
+      "src": "screenshots/celular-390x844.jpg",
+      "sizes": "390x844",
+      "type": "image/jpeg",
       "form_factor": "narrow",
       "label": "Tela principal no celular"
     }
