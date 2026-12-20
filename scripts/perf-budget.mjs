@@ -9,7 +9,9 @@ const cfg = JSON.parse(readFileSync(join(raiz, "scripts", "perf-budget.json"), "
 function bytes(p) {
   const st = statSync(p);
   if (st.isFile()) return st.size;
-  return readdirSync(p).filter((n) => !["node_modules", "coverage", "dist", "__pycache__", "screenshots"].includes(n) // screenshots: dialogo de instalacao do PWA, nao sao carregados pela pagina).reduce((s, n) => s + bytes(join(p, n)), 0);
+  // screenshots: dialogo de instalacao do PWA, nao sao carregados pela pagina
+  const fora = ["node_modules", "coverage", "dist", "__pycache__", "screenshots"];
+  return readdirSync(p).filter((n) => !fora.includes(n)).reduce((s, n) => s + bytes(join(p, n)), 0);
 }
 let total = 0;
 for (const rel of cfg.paths) { const b = bytes(join(raiz, rel)); console.log(`${rel}: ${b} bytes`); total += b; }
