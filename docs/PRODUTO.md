@@ -83,7 +83,7 @@ amostra real.
 | Placar com pontos e sequência de acertos | Desempenho | Sustenta a vontade de terminar as rodadas sem trocar aprendizado por pressa |
 | Modo treino para a equipe, sem placar e com dica | Atrativa | Dono capacita funcionário novo sem expor quem errou |
 | Revisão final com o ritual do caixa | Atrativa | Fecha o jogo com a frase que precisa ficar na cabeça na loja |
-| Recordes guardados só no aparelho, apagáveis | Indiferente para a maioria | Motiva alguns, mas ninguém treina pelo recorde |
+| Recordes guardados só no aparelho, apagáveis | Indiferente | Motiva alguns, mas ninguém treina pelo recorde |
 | Campo para colar comprovante real e receber veredito | Reversa | Pediria dado real de cliente, criaria prova falsa sobre imagem e destruiria o ritual do extrato |
 
 Regra de lançamento: funcionalidade obrigatória incompleta reprova o
