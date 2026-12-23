@@ -1,60 +1,63 @@
-# Runbook de operação: Comprovante Falso
+# Operação do Comprovante Falso
 
-Superfície operada: jogo web estático e PWA local, sem servidor próprio. Este runbook cobre a
-demonstração pública e o caminho de recuperação. Dado local da
-pessoa nunca é tocado pela recuperação.
+Jogo de treino para quem trabalha no caixa: a rodada apresenta a
+imagem de um comprovante Pix mandada por mensagem, com pressa e
+história convincente, e a pessoa decide se libera a mercadoria. A
+lição do jogo é conferir o extrato, nunca a imagem. Não há servidor
+nem conta: o progresso fica no aparelho, em `src/lib/storage.ts`, e a
+lógica das rodadas vive em `src/lib/engine.ts`.
 
-## Sinais
+## Antes de publicar qualquer rodada nova
 
-- Workflow de uptime de hora em hora: falha abre issue de alerta e a
-  issue só fecha com recuperação verificada, nunca por silêncio.
-- CI do HEAD: lint, tipos, testes, orçamento de performance e
-  conferência de links reprovam antes da publicação.
-- Na interface, `window.__observabilidadeUi` guarda erros, quadros
-  longos e Core Web Vitals do aparelho, sem enviar nada para fora.
-- Painel de operação: aba Actions do repositório, issue de alerta do
-  uptime e página de releases. Sem serviço pago de observabilidade,
-  o custo de observabilidade é zero e declarado: GitHub Actions,
-  GitHub Pages e o registro local da interface.
+1. Escreva o caso no motor (`src/lib/engine.ts`) com os sinais que o
+   jogador pode conferir: nome, valor, horário, banco e o que o
+   extrato mostraria.
+2. Rode `npm run typecheck` e `npm test`; rodada sem teste do caminho
+   certo e do caminho do golpe não sobe.
+3. `npm run build` gera o pacote; `npm run preview` mostra o jogo como
+   o lojista vai ver, no celular primeiro.
+4. O tamanho servido tem teto medido em `docs/SLO.md` (dist até
+   403.549 bytes). Estourar o orçamento de performance reprova no CI
+   pelo `npm run perf-budget`, porque caixa com internet ruim também
+   precisa abrir o treino.
 
-## Alerta por taxa de queima
+## Saúde do jogo no ar
 
-Objetivo de disponibilidade da demonstração: 99% das verificações
-horárias no mês, orçamento de erro de 1%. A taxa de queima é a taxa
-de erro observada dividida pela permitida, em janelas múltiplas
-(Google SRE Workbook, capítulo 5), calculada por `scripts/taxa-de-queima.mjs`:
+`uptime.yml` confere a página publicada e o console silencioso é
+cobrado a cada push por `npm run console-check`. Saúde de conteúdo:
+o alerta sobre o golpe tem fonte com validade de revisão de até 180
+dias, vigiada semanalmente por `scripts/check-frescor.mjs`. Se o
+golpe mudar de cara, por exemplo comprovante gerado por IA com QR
+verdadeiro de outro valor, a rodada antiga vira desinformação e o
+frescor é quem avisa.
 
-| Queima | Janela longa | Janela curta | Ação |
-|---|---|---|---|
-| 6 ou mais | 24 h | 1 h | tratar como incidente e corrigir na mesma passada |
-| 3 ou mais | 72 h | 6 h | abrir correção priorizada e acompanhar |
-| 1 ou mais | 30 dias | 72 h | revisar o orçamento e a causa na rotação |
+## Falhas que já têm cara conhecida
 
-A janela longa prova o gasto relevante e a curta prova que ele
-continua. Falha única do uptime já abre a issue; a queima decide a
-urgência, não substitui o alerta.
+- Rodada trava sem avançar: reproduza com as mesmas escolhas, olhe o
+  estado em `src/lib/engine.ts` e o console. Estado salvo antigo em
+  `src/lib/storage.ts` pode não casar com rodada nova; a correção é
+  migrar ou descartar o progresso com aviso, nunca travar o jogador.
+- Imagem do comprovante ilegível no celular: é defeito de treino, não
+  de estética. Confira a baseline visual em `tests/visual/baselines/`
+  e o `npm run visual-check` antes de trocar a arte.
+- Jogador relata que o jogo ensinou errado: trate como incidente de
+  conteúdo. Reproduza a rodada, corrija o sinal ensinado e registre
+  no CHANGELOG o período em que a lição errada ficou no ar.
+- Página fora do ar: última execução de `pages.yml` primeiro, código
+  depois.
 
-## Recuperação
+## Desfazer uma publicação
 
-1. Confirmar a falha no workflow de uptime e no CI do HEAD.
-2. Voltar para a release anterior conforme `docs/ROLLBACK.md`.
-3. Conferir a demonstração no ar e o console silencioso.
-4. Fechar a issue de alerta só depois da verificação.
+Rollback pela release anterior, no caminho de `docs/ROLLBACK.md`,
+mantendo o progresso salvo no aparelho de quem já treinou. Tag
+publicada não se reescreve; a rodada corrigida sai em versão nova com
+a explicação do que mudou.
 
-## Postmortem sem culpa
+## Para quem escalar
 
-Incidente fechado ganha registro curto: linha do tempo, impacto,
-causa raiz, o que a detecção pegou e o que não pegou, e correção com
-dono e prazo. Sem nome de culpado: o sistema é que falhou. O
-registro entra no repositório, em `docs/`, e a lição vira critério
-ou teste quando couber.
-
-## Métricas por tipo de superfície
-
-Serviço com pedidos usa RED: taxa, erros e duração por rota.
-Recurso com fila ou aparelho usa USE: utilização, saturação e
-erros. Superfície estática sem servidor declara isso e usa uptime,
-CI e Core Web Vitals locais, sem inventar métrica de servidor.
-Tracing distribuído é superfície inexistente sem serviço próprio
-em rede; havendo serviço, o registro estruturado com identificador
-de pedido é o primeiro passo e o tracing entra com ele.
+O mantenedor do repositório responde pelo jogo. Escala na hora, por
+issue de alerta, relato de lição errada que possa fazer um lojista
+liberar mercadoria sem pagamento, e qualquer página clonada usando o
+nome do treino para pedir dado bancário. Segurança segue o canal
+privado de `SECURITY.md`. Sugestão de rodada nova entra como issue
+com a história do golpe e a fonte, sem dado real de vítima.

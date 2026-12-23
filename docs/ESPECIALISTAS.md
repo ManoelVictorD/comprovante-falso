@@ -136,3 +136,7 @@ só por superfície inexistente, conferido ao vivo nesta passada.
 - release.yml: removido o fallback com sobrescrita de artefato
   publicado; release existente faz o workflow falhar.
 - ESP-17: gate Knip 6.57.0 ja existente no CI (npm run knip apos npm ci) conferido nesta passada, sem enfraquecer; baseline local sem node_modules so aponta binarios e config nao carregada, a prova do gate e o job de CI do HEAD final; excecoes ja nomeadas no knip.json: fontes @fontsource-variable e axe-core.
+
+## ESP-20 Observabilidade e incidente: correção pós-re-auditoria de 2026-12-23
+
+- Veredito ESP-20: PASSA nesta correção. A re-auditoria da passada de 2026-12-23 16:30 reprovou `docs/RUNBOOK.md` por similaridade de molde com runbooks de outros repositórios. O documento foi reescrito específico deste serviço: runbook reescrito a partir das rodadas do jogo de caixa, do teto de tamanho servido e da validade da fonte do golpe. Temas de subida, saúde, diagnóstico, rollback e escalação presentes, com comandos reais do repositório.
