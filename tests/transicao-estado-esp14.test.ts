@@ -45,7 +45,8 @@ describe('transição de estado da partida (ESP-14)', () => {
     };
     expect(resumir([]).nota).toBe('C');
     expect(resumir([certa, certa]).nota).toBe('S');
-    expect(resumir([certa, errada]).nota).toBe('B');
+    expect(resumir([certa, certa, errada]).nota).toBe('B');
+    expect(resumir([certa, errada]).nota).toBe('C');
     expect(resumir([errada, errada]).nota).toBe('C');
   });
 });
