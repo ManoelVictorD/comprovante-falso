@@ -140,3 +140,25 @@ só por superfície inexistente, conferido ao vivo nesta passada.
 ## ESP-20 Observabilidade e incidente: correção pós-re-auditoria de 2026-12-23
 
 - Veredito ESP-20: PASSA nesta correção. A re-auditoria da passada de 2026-12-23 16:30 reprovou `docs/RUNBOOK.md` por similaridade de molde com runbooks de outros repositórios. O documento foi reescrito específico deste serviço: runbook reescrito a partir das rodadas do jogo de caixa, do teto de tamanho servido e da validade da fonte do golpe. Temas de subida, saúde, diagnóstico, rollback e escalação presentes, com comandos reais do repositório.
+
+## Passada ESP-08 a ESP-14 de 2026-12-26 (baseline A179)
+
+Como cada tipo de mudança é revisado aqui (ESP-12, SSDF PW.7):
+conversa ou sinal de golpe novo pede leitura humana da conversa
+inteira contra a fonte do alerta e teste no motor; mudança de
+interface pede design-lint, axe e conferência visual; dependência
+pede auditoria e leitura do que mudou. O CI já roda eslint, knip,
+typecheck, cobertura vitest, Semgrep, CodeQL, gitleaks, Trivy,
+scorecard, ZAP e o frescor da fonte. Triagem desta passada: o SLO
+não dizia o que acontece quando o orçamento acaba, agora diz; o
+PRIVACY.md afirmava não coletar dado sem o registro formal do
+art. 37, agora o registro declara a ausência com o fluxo conferido;
+faltava teste de transição da sequência de acertos, criado.
+
+Vereditos: ESP-08 N/A, jogo web estático, sem desktop Electron.
+ESP-09 N/A, sem firmware nem dispositivo. ESP-10 PASSA, consequência
+do orçamento em docs/SLO.md. ESP-11 N/A, não há servidor próprio: a
+página é estática no Pages e a CSP bloqueia conexão de rede, logo
+não existe origem para refletir. ESP-12 PASSA, decisão acima.
+ESP-13 PASSA, registro de ausência de tratamento no PRIVACY.md.
+ESP-14 PASSA, teste de transição da partida com cobertura declarada.

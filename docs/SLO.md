@@ -13,3 +13,17 @@ janela longa de 24 h com janela curta de 1 h é incidente; 3 ou mais
 em 72 h com 6 h é correção priorizada; 1 ou mais em 30 dias com 72 h
 revisa o orçamento. Cálculo executável em `scripts/taxa-de-queima.mjs` e regra completa
 em `docs/RUNBOOK.md`.
+
+## Consequência quando o orçamento acaba (ESP-10, 2026-12-26)
+
+A página do jogo é estática no GitHub Pages, então o SLO que importa
+é o caixa conseguir abrir e treinar: 99% das verificações horárias
+do workflow de uptime em 30 dias, com o orçamento de 1% já declarado
+acima. Se o mês fechar fora do orçamento, congela qualquer conversa
+nova, nível novo ou redesenho: só entra correção urgente nomeada
+pelo mantenedor (jogo que não abre, resposta certa marcada errada) e
+correção de segurança, até sete dias seguidos de verificação verde.
+Quem decide congelar e descongelar é o mantenedor, registrando a
+decisão neste arquivo. Sinal de golpe desatualizado além do frescor
+de 180 dias também consome o orçamento, porque treinar com sinal
+velho é o defeito que este jogo existe para evitar.
