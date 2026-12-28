@@ -27,3 +27,14 @@ Quem decide congelar e descongelar é o mantenedor, registrando a
 decisão neste arquivo. Sinal de golpe desatualizado além do frescor
 de 180 dias também consome o orçamento, porque treinar com sinal
 velho é o defeito que este jogo existe para evitar.
+
+## Quando chamar uma pessoa (ESP-20, 2026-12-28)
+
+O chamado humano exige urgência, ação possível e impacto visível ao
+mesmo tempo. Urgência aqui é o jogo ensinando o sinal errado a quem
+está no caixa hoje; ação possível é corrigir a rodada, o gabarito ou
+retirar a página; impacto visível é a partida responder o contrário
+do extrato ou a página fora do ar em horário de uso. Página lenta,
+recorde local perdido ou conferência visual falhando geram issue
+para a rotina, sem chamar ninguém, porque nenhum dos três elementos
+está completo.

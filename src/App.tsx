@@ -80,6 +80,14 @@ function CarimboCaixa() {
 
 export default function App() {
   const [aba, setAba] = useState<Aba>('jogar');
+  useEffect(() => {
+    document.title = {
+      jogar: 'Jogar: Comprovante Falso, confira o extrato e não a imagem do Pix',
+      sinais: 'Sinais para revisar: Comprovante Falso',
+      recordes: 'Recordes: Comprovante Falso',
+      regras: 'Regras e fontes: Comprovante Falso',
+    }[aba];
+  }, [aba]);
   const [fase, setFase] = useState<Fase>('inicio');
   const [modo, setModo] = useState<Modo>('partida');
   const [nivel, setNivel] = useState<Nivel>(NIVEIS[0]);

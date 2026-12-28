@@ -162,3 +162,12 @@ página é estática no Pages e a CSP bloqueia conexão de rede, logo
 não existe origem para refletir. ESP-12 PASSA, decisão acima.
 ESP-13 PASSA, registro de ausência de tratamento no PRIVACY.md.
 ESP-14 PASSA, teste de transição da partida com cobertura declarada.
+
+## ESP-15 a ESP-21 (2026-12-28)
+
+Matriz conferida no código e aplicada nesta passada. ESP-15 N/A:
+a partida é texto, forma e cor; nenhum elemento de imagem de conteúdo pede srcset, e ícone de manifesto não é conteúdo. ESP-16 PASSA: cada aba do jogo (jogar, sinais, recordes e regras e fontes) agora atualiza o título da página ao abrir. ESP-17 PASSA:
+registro do service worker justificado no lugar e arquivo ilegível do check-links declarado; armazenamento local já explicava a queda para memória. ESP-18 PASSA: .env.example novo com CHROME_PATH, CHROMIUM_EXECUTABLE e CI, registrando que BASE_URL e PROD são injetados pelo Vite e não se definem no ambiente. ESP-19 PASSA: A revisão de dependência do ci.yml é restrita a pull request, falha em severidade alta e usa ação fixada por SHA completo. ESP-20 PASSA: Critério próprio de chamado humano entrou no docs/SLO.md: urgência, ação possível e impacto visível precisam coexistir. ESP-21 N/A:
+jogo de reconhecimento com gabarito fixo de sinais, sem modelo treinado nem inferência servida.
+
+Resumo da matriz: ESP-15 N/A, ESP-16 PASSA, ESP-17 PASSA, ESP-18 PASSA, ESP-19 PASSA, ESP-20 PASSA, ESP-21 N/A.
